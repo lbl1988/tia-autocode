@@ -1,0 +1,119 @@
+# 配置示例 - PID控制系统
+
+project_name: "PID控制系统"
+version: "2.0.0"
+author: "高级自动化工程师"
+description: "包含PID控制算法的高级控制系统"
+
+control_mode: "HYBRID"
+loop_time: 0.05
+enable_redundancy: true
+enable_diagnostics: true
+
+parameters:
+  # PID参数
+  - name: "kp"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "比例增益(P)"
+    default_value: 1.0
+    min_value: 0.0
+    max_value: 100.0
+  
+  - name: "ki"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "积分增益(I)"
+    default_value: 0.5
+    min_value: 0.0
+    max_value: 100.0
+  
+  - name: "kd"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "微分增益(D)"
+    default_value: 0.1
+    min_value: 0.0
+    max_value: 100.0
+  
+  # 过程变量
+  - name: "pv_measured"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "过程变量测量值"
+    retention: true
+  
+  - name: "sp_desired"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "设定值"
+    default_value: 50.0
+  
+  # 状态变量
+  - name: "error"
+    data_type: "REAL"
+    param_type: "TEMP"
+    description: "误差值"
+  
+  - name: "integral_sum"
+    data_type: "REAL"
+    param_type: "STATIC"
+    description: "积分累加值"
+    retention: true
+
+alarms:
+  - alarm_id: 1
+    alarm_name: "系统错误"
+    condition: "error_flag == TRUE"
+    level: "CRITICAL"
+    message: "系统检测到严重错误"
+    enable: true
+    action: "emergency_stop"
+  
+  - alarm_id: 2
+    alarm_name: "传感器故障"
+    condition: "pv_measured < -999 OR pv_measured > 999"
+    level: "ERROR"
+    message: "过程变量传感器异常"
+    enable: true
+  
+  - alarm_id: 3
+    alarm_name: "输出超限"
+    condition: "pid_output > max_output_limit"
+    level: "WARNING"
+    message: "PID输出已达到上限"
+    enable: true
+  
+  - alarm_id: 4
+    alarm_name: "通信超时"
+    condition: "last_communication_time > 5000"
+    level: "WARNING"
+    message: "与远程设备的通信超时"
+    enable: true
+
+outputs:
+  - output_id: 1
+    output_name: "pid_output"
+    data_type: "REAL"
+    value_expr: "kp*error + ki*integral_sum + kd*(error-last_error)"
+    enabled: true
+  
+  - output_id: 2
+    output_name: "control_valve"
+    data_type: "REAL"
+    value_expr: "LIMIT(0, pid_output, 100)"
+    enabled: true
+  
+  - output_id: 3
+    output_name: "system_status"
+    data_type: "INT"
+    value_expr: "IF error_flag THEN 0 ELSE IF ABS(error) < 0.5 THEN 2 ELSE 1 END_IF"
+    enabled: true
+
+custom_properties:
+  algorithm: "pid_classic"
+  precision_digits: 4
+  max_output_limit: 100.0
+  min_output_limit: 0.0
+  integral_antiwindup: true
+  derivative_filter_enabled: true

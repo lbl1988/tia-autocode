@@ -1,0 +1,45 @@
+# 配置示例 - 通用模板
+
+project_name: "通用控制系统模板"
+version: "1.0.0"
+author: "系统管理员"
+description: "这是一个可复用的控制系统配置模板"
+
+control_mode: "AUTO"
+loop_time: 0.1
+enable_redundancy: false
+enable_diagnostics: true
+mcp_path: "C:\\Users\\v1522\\MCP"
+mcp_license_key: "TIA-32V1-3WBI-40MV"
+
+parameters: []
+  # 在这里添加参数
+  # - name: "parameter_name"
+  #   data_type: "REAL"
+  #   param_type: "INPUT"
+  #   description: "参数描述"
+  #   default_value: 0.0
+  #   min_value: 0.0
+  #   max_value: 100.0
+  #   unit: "单位"
+
+alarms: []
+  # 在这里添加告警
+  # - alarm_id: 1
+  #   alarm_name: "告警名称"
+  #   condition: "条件表达式"
+  #   level: "ERROR"
+  #   message: "告警消息"
+  #   enable: true
+
+outputs: []
+  # 在这里添加输出
+  # - output_id: 1
+  #   output_name: "output_name"
+  #   data_type: "REAL"
+  #   value_expr: "计算表达式"
+  #   enabled: true
+
+custom_properties:
+  template_version: "1.0"
+  system_type: "generic"

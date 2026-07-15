@@ -1,0 +1,83 @@
+"""配置示例 - 温度控制系统"""
+
+project_name: "温度控制系统"
+version: "1.0.0"
+author: "自动化部门"
+description: "一个简单的温度控制系统示例"
+
+control_mode: "AUTO"
+loop_time: 0.1
+enable_redundancy: false
+enable_diagnostics: true
+
+parameters:
+  - name: "setpoint"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "目标温度设定值"
+    default_value: 25.0
+    min_value: 0.0
+    max_value: 100.0
+    unit: "°C"
+    retention: false
+  
+  - name: "feedback"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "实际温度反馈值"
+    min_value: 0.0
+    max_value: 120.0
+    unit: "°C"
+  
+  - name: "kp"
+    data_type: "REAL"
+    param_type: "INPUT"
+    description: "比例增益系数"
+    default_value: 1.0
+  
+  - name: "enable"
+    data_type: "BOOL"
+    param_type: "INPUT"
+    description: "控制使能信号"
+    default_value: true
+
+alarms:
+  - alarm_id: 1
+    alarm_name: "过温度告警"
+    condition: "feedback > 95"
+    level: "ERROR"
+    message: "温度超过95°C，需要检查系统！"
+    enable: true
+    action: "trigger_emergency_shutdown"
+  
+  - alarm_id: 2
+    alarm_name: "温度传感器故障"
+    condition: "feedback < -10 OR feedback > 150"
+    level: "CRITICAL"
+    message: "温度传感器读数异常"
+    enable: true
+  
+  - alarm_id: 3
+    alarm_name: "温度低警告"
+    condition: "feedback < 10"
+    level: "WARNING"
+    message: "温度低于10°C"
+    enable: true
+
+outputs:
+  - output_id: 1
+    output_name: "heat_output"
+    data_type: "REAL"
+    value_expr: "kp * (setpoint - feedback)"
+    enabled: true
+  
+  - output_id: 2
+    output_name: "alarm_status"
+    data_type: "BOOL"
+    value_expr: "feedback > 95"
+    enabled: true
+
+custom_properties:
+  system_type: "heating_control"
+  production_line: "line_01"
+  maintenance_contact: "ops@example.com"
