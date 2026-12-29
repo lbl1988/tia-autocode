@@ -25,7 +25,14 @@
     <div class="settings">
       <section>
         <div class="row"><h2>项目设置</h2>
-          <select id="preset" aria-label="载入模板"><option value="">载入模板…</option><option value="temp">温度监测</option><option value="level">液位监测</option><option value="signal">状态检测</option></select>
+          <label class="template-picker">模板
+            <select id="preset" aria-label="载入模板" autocomplete="off">
+              <option value="" disabled hidden>自定义配置</option>
+              <option value="temp" selected>温度监测</option>
+              <option value="level">液位监测</option>
+              <option value="signal">状态检测</option>
+            </select>
+          </label>
         </div>
         <div class="fields">
           <label>项目名称<input id="project" maxlength="96"></label>

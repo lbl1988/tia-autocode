@@ -9,7 +9,8 @@
     md:'供评审使用的变量表与告警说明。'
   };
   const tabs=[...document.querySelectorAll('[data-type]')];
-  let active='scl',files,dirty=false;
+  const picker=$('preset');
+  let active='scl',files,baseline,selectedPreset;
   const notice=txt=>$('notice').textContent=txt;
   const make=tag=>document.createElement(tag);
   function preset(id) {
@@ -80,6 +81,15 @@
     field(row,'alarm_name','告警名',a.alarm_name);
     row.append(remove);
   }
+  // Compare the full configuration so a renamed or edited draft is never
+  // mistaken for a built-in template just because the project name matches.
+  const templateIds=new Map([...picker.options].filter(o=>o.value)
+    .map(o=>[api.generate(preset(o.value)).json,o.value]));
+  function rememberConfig(){
+    baseline=files.json;
+    selectedPreset=templateIds.get(baseline) || '';
+    picker.value=selectedPreset;
+  }
   function fill(project){
     $('variables').replaceChildren();$('alarms').replaceChildren();
     $('project').value=project.project_name;
@@ -89,6 +99,7 @@
     project.parameters.forEach(variable);
     project.alarms.forEach(alarm);
     update();
+    rememberConfig();
   }
   function current(){
     return {
@@ -119,7 +130,7 @@
     }
   }
   function update(changed=false){
-    if(changed){dirty=true;notice('');}
+    if(changed)notice('');
     $('number').textContent=entries('variables').length;
     try {
       files=api.generate(current());
@@ -151,15 +162,18 @@
     alarm({alarm_name:'新告警',condition:(input||'')+(bool?' = true':' > 0')});
     update(true);
   };
-  const confirmReplace=()=>!dirty||confirm('替换尚未保存的编辑内容？');
-  $('preset').onchange=()=>{
-    if($('preset').value && confirmReplace()){
-      fill(preset($('preset').value));dirty=true;notice('');
+  const confirmReplace=()=>files?.json===baseline || confirm('替换尚未保存的编辑内容？');
+  picker.onchange=()=>{
+    const next=picker.value;
+    if(!next || next===selectedPreset || !confirmReplace()){
+      picker.value=selectedPreset;
+      return;
     }
-    $('preset').value='';
+    fill(preset(next));
+    notice('');
   };
   $('save').onclick=()=>{
-    try { localStorage.setItem(key,files.json);dirty=false;notice('草稿已保存在此浏览器。'); }
+    try { localStorage.setItem(key,files.json);rememberConfig();notice('草稿已保存在此浏览器。'); }
     catch { notice('本机存储不可用，请下载 JSON 备份。'); }
   };
   $('import').onclick=()=>$('upload').click();
@@ -168,7 +182,7 @@
       const f=$('upload').files[0];if(!f)return;
       if(f.size>1024*1024)throw Error('文件大小不能超过 1 MB');
       const data=api.load(await f.text());
-      if(confirmReplace()){fill(data);dirty=true;notice('已导入，点击保存可更新本机草稿。');}
+      if(confirmReplace()){fill(data);notice('已导入，点击保存可更新本机草稿。');}
     }catch(e){notice('导入失败。'+e.message);}
     finally{$('upload').value='';}
   };
