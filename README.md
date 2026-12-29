@@ -1,6 +1,26 @@
 # TIA V21自动组态代码 - 项目说明
 
-## 项目简介
+## Render 静态站
+
+浏览器工作台在本机编辑功能块接口和简单比较告警，提供温度、液位和状态三个模板。支持 REAL、INT、DINT、BOOL，最多 100 个变量、20 条规则。点击保存后，同一浏览器可恢复一份草稿。
+
+可导出 SCL 接口与告警草稿、配置 JSON、Markdown 说明和通用 XML 清单。JSON 可用本页重新导入，也能由 Python 的 ConfigParser 解析。为避免忽略未知配置，网页版只接收本页格式，完整项目、任意表达式、YAML 与原有 STL 生成仍使用下方 Python 工具。
+
+SCL 草稿不会自动实现普通输出逻辑，不设置实际扫描周期，也不连接设备。请在博途项目副本中独立审查和编译。XML 用于交换清单，不可直接作为博途工程导入。
+
+服务配置在仓库根目录的 [render.yaml](render.yaml)。在 [Render](https://render.com/docs/static-sites) 新建 Static Site，连接本仓库 main 分支。Root Directory 留空，Build Command 填 `node build.mjs`，Publish Directory 填 `dist`。也可以直接使用 Blueprint 创建独立站点。不要发布仓库根目录。
+
+本地验证使用 Node.js 22 和 Python 3。测试脚本不安装前端依赖。
+
+```sh
+node build.mjs
+node --test static.test.cjs
+python -m http.server 8080 --directory dist
+```
+
+访问 http://localhost:8080/ 。线上只需静态托管，不需要启动服务端。
+
+## Python 工具
 
 **TIA V21自动组态** 是一个专为西门子博途（SIMATIC TIA Portal）设计的自动代码生成工具。它能够自动生成TIA V21参数化功能块的配置代码，支持从配置文件生成STL代码、XML导出和技术文档。
 
@@ -29,7 +49,7 @@
 
 ```bash
 # 克隆仓库
-git clone <repo-url>
+git clone https://github.com/lbl1988/tia-autocode.git
 cd tia-autocode
 
 # 安装依赖
@@ -218,8 +238,8 @@ author: "自动化部门"
 
 control_mode: "AUTO"
 loop_time: 0.1
-mcp_path: "C:\\Users\\v1522\\MCP"
-mcp_license_key: "TIA-32V1-3WBI-40MV"
+mcp_path: "C:/Example/MCP"
+mcp_license_key: "EXAMPLE-ONLY"
 
 parameters:
   - name: "setpoint"

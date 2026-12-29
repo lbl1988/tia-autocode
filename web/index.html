@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tia-autocode · 博途功能块工作台</title>
+<meta name="description" content="在浏览器中编辑博途功能块变量和告警，实时预览 SCL 草稿、JSON 配置、Markdown 文档与 XML 清单。">
+<link rel="stylesheet" href="style.css">
+<script defer src="generate.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="brand" href="./"><b>&lt;/&gt;</b> tia-autocode</a>
+  <nav><span>● 本机处理</span><a href="https://github.com/lbl1988/tia-autocode" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="heading row">
+    <div><small>TIA PORTAL V21　/　SCL</small><h1>功能块工作台</h1><p>定义接口与告警规则，实时预览生成结果。</p></div>
+    <div class="actions"><button id="import">导入 JSON</button><input id="upload" type="file" accept=".json" hidden>
+      <button class="primary" id="save">保存草稿</button></div>
+  </div>
+  <div id="notice" role="status"></div>
+  <div class="layout">
+    <div class="settings">
+      <section>
+        <div class="row"><h2>项目设置</h2>
+          <select id="preset" aria-label="载入模板"><option value="">载入模板…</option><option value="temp">温度监测</option><option value="level">液位监测</option><option value="signal">状态检测</option></select>
+        </div>
+        <div class="fields">
+          <label>项目名称<input id="project" maxlength="96"></label>
+          <label>功能块名称<input id="block" autocomplete="off" spellcheck="false"></label>
+          <label>计划周期（秒）<input type="number" id="cycle" step="any" min="0" max="60"></label>
+          <label>模式<select id="mode"><option value="AUTO">自动</option><option value="MANUAL">手动</option><option value="HYBRID">混合</option></select></label>
+        </div>
+      </section>
+      <section>
+        <div class="row"><h2>变量接口 <span id="number"></span></h2><button class="add" id="add">＋ 添加变量</button></div>
+        <div id="variables"></div>
+      </section>
+      <section>
+        <div class="row"><h2>阈值告警</h2><button class="add" id="rule">＋ 添加告警</button></div>
+        <div id="alarms"></div>
+        <p>每条规则生成一个独立的 BOOL 输出。仅支持与输入变量比较。</p>
+      </section>
+    </div>
+    <section class="preview">
+      <div class="row"><h2>实时预览</h2><strong id="status" role="status"></strong></div>
+      <div class="tabs" aria-label="预览格式">
+        <button data-type="scl">SCL</button><button data-type="json">JSON</button>
+        <button data-type="md">Markdown</button><button data-type="xml">XML</button>
+      </div>
+      <pre id="result" tabindex="0" aria-label="生成结果"></pre>
+      <div class="row exports"><span id="filename"></span>
+        <div class="actions"><button id="copy">复制</button><button class="primary" id="download">下载文件 ↓</button></div>
+      </div>
+      <p id="hint"></p>
+    </section>
+  </div>
+  <details>
+    <summary>格式说明和使用范围</summary>
+    <p>本页生成 SCL 功能块接口与阈值告警草稿。普通输出的业务逻辑需要自行补充。模式和计划周期仅写入项目资料。生成结果未经博途编译或设备验证，请先在项目副本中检查。</p>
+    <p>JSON 支持本页往返编辑，也可供 Python 包读取。网页版暂不接收含其他字段、任意表达式或自定义动作的配置。XML 是通用数据清单。需要原版 YAML、STL 和完整配置能力时，请使用仓库内的 Python 工具。</p>
+    <p>点击保存会覆盖当前浏览器中的单份草稿。换设备前请下载 JSON 配置。</p>
+  </details>
+</main>
+</body>
+</html>

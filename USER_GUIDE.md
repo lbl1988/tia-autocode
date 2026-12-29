@@ -131,8 +131,8 @@ configurator.generate_documentation("output.md")
 
 #### MCP配置字段
 TIAConfig中的MCP相关配置：
-- `mcp_path`: MCP安装路径（例：`C:\Users\v1522\MCP`）
-- `mcp_license_key`: MCP许可证密钥（例：`TIA-32V1-3WBI-40MV`）
+- `mcp_path`: MCP安装路径（例：`C:/Example/MCP`）
+- `mcp_license_key`: MCP许可证密钥（例：`EXAMPLE-ONLY`）
 
 这两个字段用于配置与TIA Portal MCP模块的集成，可通过配置文件设置或程序动态修改。
 
@@ -183,8 +183,8 @@ configurator.load_config("config/temperature_control.yaml")
 configurator.config.loop_time = 0.05
 
 # 设置MCP配置
-configurator.config.mcp_path = "C:\\Users\\v1522\\MCP"
-configurator.config.mcp_license_key = "TIA-32V1-3WBI-40MV"
+configurator.config.mcp_path = "C:/Example/MCP"
+configurator.config.mcp_license_key = "EXAMPLE-ONLY"
 
 # 生成代码
 configurator.generate_stl_code("output.stl")
@@ -212,8 +212,8 @@ version: "1.0.0"
 author: "开发团队"
 
 # MCP配置
-mcp_path: "C:\\Users\\v1522\\MCP"
-mcp_license_key: "TIA-32V1-3WBI-40MV"
+mcp_path: "C:/Example/MCP"
+mcp_license_key: "EXAMPLE-ONLY"
 
 # 系统配置
 control_mode: "AUTO"
@@ -249,12 +249,12 @@ if configurator.validate():
 ### 获取MCP路径
 
 MCP（Model Context Protocol）安装位置通常为：
-- Windows: `C:\Users\<username>\MCP`
+- Windows: `C:/Example/MCP`
 - 或通过Siemens博途安装目录下的MCP文件夹
 
 ### 获取许可证密钥
 
-许可证密钥由Siemens提供，格式如：`TIA-32V1-3WBI-40MV`
+许可证密钥由Siemens提供，格式如：`EXAMPLE-ONLY`
 
 ### 配置方式
 
@@ -263,16 +263,16 @@ MCP（Model Context Protocol）安装位置通常为：
 在配置文件中直接指定：
 
 ```yaml
-mcp_path: "C:\\Users\\v1522\\MCP"
-mcp_license_key: "TIA-32V1-3WBI-40MV"
+mcp_path: "C:/Example/MCP"
+mcp_license_key: "EXAMPLE-ONLY"
 ```
 
 #### 方式2：程序动态设置
 
 ```python
 config = TIAConfig(project_name="My Project")
-config.mcp_path = "C:\\Users\\v1522\\MCP"
-config.mcp_license_key = "TIA-32V1-3WBI-40MV"
+config.mcp_path = "C:/Example/MCP"
+config.mcp_license_key = "EXAMPLE-ONLY"
 ```
 
 ### 安全考虑
@@ -304,8 +304,8 @@ XML中MCP配置示例：
 <SystemConfiguration>
   <ControlMode>AUTO</ControlMode>
   <LoopTime>0.1</LoopTime>
-  <MCPPath>C:\Users\v1522\MCP</MCPPath>
-  <MCPLicenseKey>TIA-32V1-3WBI-40MV</MCPLicenseKey>
+  <MCPPath>C:/Example/MCP</MCPPath>
+  <MCPLicenseKey>EXAMPLE-ONLY</MCPLicenseKey>
 </SystemConfiguration>
 ```
 
@@ -319,7 +319,7 @@ Markdown格式的文档，包含：
 
 文档中MCP配置示例：
 ```
-- **MCP安装路径**: C:\Users\v1522\MCP
+- **MCP安装路径**: C:/Example/MCP
 - **MCP许可证密钥**: TIA-32V1****40MV (已掩码)
 ```
 

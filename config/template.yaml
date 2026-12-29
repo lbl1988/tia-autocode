@@ -9,8 +9,8 @@ control_mode: "AUTO"
 loop_time: 0.1
 enable_redundancy: false
 enable_diagnostics: true
-mcp_path: "C:\\Users\\v1522\\MCP"
-mcp_license_key: "TIA-32V1-3WBI-40MV"
+mcp_path: "C:/Example/MCP"
+mcp_license_key: "EXAMPLE-ONLY"
 
 parameters: []
   # 在这里添加参数

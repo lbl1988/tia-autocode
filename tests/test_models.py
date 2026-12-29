@@ -126,11 +126,11 @@ class TestTIAConfig(unittest.TestCase):
 
     def test_mcp_fields(self):
         """测试MCP路径和许可证密钥字段"""
-        self.config.mcp_path = "C:\\Users\\v1522\\MCP"
-        self.config.mcp_license_key = "TIA-32V1-3WBI-40MV"
+        self.config.mcp_path = "C:/Example/MCP"
+        self.config.mcp_license_key = "EXAMPLE-ONLY"
         config_dict = self.config.to_dict()
-        self.assertEqual(config_dict["mcp_path"], "C:\\Users\\v1522\\MCP")
-        self.assertEqual(config_dict["mcp_license_key"], "TIA-32V1-3WBI-40MV")
+        self.assertEqual(config_dict["mcp_path"], "C:/Example/MCP")
+        self.assertEqual(config_dict["mcp_license_key"], "EXAMPLE-ONLY")
 
 
 class TestConfigurator(unittest.TestCase):

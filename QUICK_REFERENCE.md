@@ -155,8 +155,8 @@ config = TIAConfig(
     loop_time=0.1,
     enable_redundancy=False,
     enable_diagnostics=True,
-    mcp_path="C:\\Users\\v1522\\MCP",
-    mcp_license_key="TIA-32V1-3WBI-40MV"
+    mcp_path="C:/Example/MCP",
+    mcp_license_key="EXAMPLE-ONLY"
 )
 ```
 
@@ -274,8 +274,8 @@ AlarmLevel.CRITICAL   # 严重
 
 ```yaml
 project_name: "项目名称"
-mcp_path: "C:\\Users\\v1522\\MCP"
-mcp_license_key: "TIA-32V1-3WBI-40MV"
+mcp_path: "C:/Example/MCP"
+mcp_license_key: "EXAMPLE-ONLY"
 control_mode: "AUTO"
 loop_time: 0.1
 ```
@@ -286,8 +286,8 @@ loop_time: 0.1
 from src.models import TIAConfig
 
 config = TIAConfig(project_name="My Project")
-config.mcp_path = "C:\\Users\\v1522\\MCP"
-config.mcp_license_key = "TIA-32V1-3WBI-40MV"
+config.mcp_path = "C:/Example/MCP"
+config.mcp_license_key = "EXAMPLE-ONLY"
 ```
 
 ### 获取配置摘要（包含MCP信息）
@@ -297,7 +297,7 @@ summary = configurator.get_config_summary()
 # 输出:
 # {
 #   "project_name": "My Project",
-#   "mcp_path": "C:\\Users\\v1522\\MCP",
+#   "mcp_path": "C:/Example/MCP",
 #   "mcp_license_key": "TIA-32****40MV",  # 已掩码
 #   ...
 # }
